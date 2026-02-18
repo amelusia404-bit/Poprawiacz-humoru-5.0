@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poprawiacz Humorku 4000</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe1f0, #ffd3ef);
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        padding: 20px;
+        overflow-x: hidden;
+        margin: 0;
+    }
+
+    h1 {
+        color: #ff2f8b;
+        font-size: 7vw;
+        margin: 10px auto;
+        white-space: normal;
+        border: none;
+        animation: none;
+        line-height: 1.2;
+    }
+
+    p { font-size: 4.5vw; margin: 10px 0 20px; }
+
+    .box {
+        background: white;
+        padding: 15px;
+        margin: 20px auto;
+        width: 95%;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(255, 0, 120, 0.15);
+        animation: fadeUp 1.5s ease-out forwards;
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    @keyframes fadeUp { to { opacity:1; transform: translateY(0); } }
+
+    /* zdjęcia 1 i 2 */
+    .top-photos img {
+        width: 90%;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        box-shadow: 0 0 15px rgba(255, 0, 120, 0.25);
+    }
+
+    /* SLIDER */
+    .slider {
+        display: flex;
+        overflow-x: auto;
+        gap: 15px;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 10px;
+    }
+
+    .slider img {
+        height: 160px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        box-shadow: 0 0 15px rgba(255, 0, 120, 0.25);
+        transition: transform 0.2s;
+    }
+
+    .slider img:active {
+        transform: scale(0.95);
+    }
+
+    /* powiększenie */
+    #zoomOverlay {
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(0,0,0,0.8);
+        display:none;
+        justify-content:center;
+        align-items:center;
+        z-index:9999;
+    }
+
+    #zoomOverlay img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+        animation: zoomIn 0.3s ease-out;
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.5); opacity:0; }
+        to { transform: scale(1); opacity:1; }
+    }
+
+    /* przyciski */
+    .btn {
+        background: #ff2f8b;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 4.8vw;
+        cursor: pointer;
+        margin: 8px;
+        width: 85%;
+        max-width: 300px;
+        transition: transform 0.15s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0px 8px 18px rgba(255, 47, 139, 0.35);
+    }
+
+    /* efekty akcji */
+    .smile-popup {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 15vw;
+        animation: pop 1s ease-out forwards;
+        pointer-events: none;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 30px;
+        animation: rise 3s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1); opacity:1; }
+        100% { transform: translateY(-120vh) scale(1.5); opacity:0; }
+    }
+
+    .flash {
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:white;
+        opacity:0;
+        animation: flashAnim 0.6s ease-out forwards;
+        pointer-events:none;
+    }
+
+    @keyframes flashAnim {
+        0% { opacity:0; }
+        30% { opacity:1; }
+        100% { opacity:0; }
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -10px;
+        animation: fall 3s linear forwards;
+        pointer-events:none;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0); opacity:1; }
+        100% { transform: translateY(120vh) rotate(360deg); opacity:0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>
+    Mega Ultra Turbo Portal<br>
+    Poprawy Humorku™
+</h1>
+
+<p>Wersja mobilna 5.0 — turbo słodka 💞</p>
+
+<!-- ZDJĘCIA 1 i 2 -->
+<div class="box top-photos">
+    <img src="1.jpg" onclick="zoom('1.jpg')">
+    <img src="2.jpg" onclick="zoom('2.jpg')">
+</div>
+
+<!-- SLIDER -->
+<div class="box">
+    <div class="slider">
+        <img src="3.jpg" onclick="zoom(this.src)">
+        <img src="4.jpg" onclick="zoom(this.src)">
+        <img src="5.jpg" onclick="zoom(this.src)">
+        <img src="6.jpg" onclick="zoom(this.src)">
+        <img src="7.jpg" onclick="zoom(this.src)">
+        <img src="8.jpg" onclick="zoom(this.src)">
+        <img src="9.jpg" onclick="zoom(this.src)">
+        <img src="10.jpg" onclick="zoom(this.src)">
+        <img src="11.jpg" onclick="zoom(this.src)">
+    </div>
+</div>
+
+<!-- POWIĘKSZENIE -->
+<div id="zoomOverlay" onclick="closeZoom()">
+    <img id="zoomImg">
+</div>
+
+<!-- PRZYCISKI -->
+<div class="box">
+    <button class="btn" onclick="smile()">Wywołaj uśmiech 😁</button>
+    <button class="btn" onclick="hug()">Wirtualny przytulas 🤗</button>
+    <button class="btn" onclick="resetMood()">Reset złego humoru 🔄</button>
+    <button class="btn" onclick="megaMode()">Tryb TOTALNEGO POPRAWIACZA DNIA™ ✨</button>
+    <button class="btn" onclick="randomPhoto()">Losowe zdjęcie 🎲</button>
+    <button class="btn" onclick="randomMeme()">Popraw humor 😂</button>
+</div>
+
+<!-- HELP DESK -->
+<div class="box">
+    <h2>☎ HelpDesk Emocjonalny</h2>
+    <p>Konsultant: <strong>Amelia</strong></p>
+    <p>Dostęp: 24/7</p>
+    <p>Specjalizacja: memoterapia, vibe premium, turbo-przytulasy 💗</p>
+</div>
+
+<p><strong>Error 404:</strong> Zły humor nie istnieje — został unicestwiony animacjami 💖</p>
+
+<script>
+function zoom(src) {
+    document.getElementById("zoomImg").src = src;
+    document.getElementById("zoomOverlay").style.display = "flex";
+}
+
+function closeZoom() {
+    document.getElementById("zoomOverlay").style.display = "none";
+}
+
+function smile() {
+    const el = document.createElement("div");
+    el.className = "smile-popup";
+    el.textContent = "😁";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+}
+
+function hug() {
+    for (let i = 0; i < 20; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3000);
+    }
+}
+
+function resetMood() {
+    const f = document.createElement("div");
+    f.className = "flash";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 600);
+}
+
+function megaMode() {
+    for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = ["#ff2f8b","#ff7ebe","#ffd3ef","#ffb3d8"][Math.floor(Math.random()*4)];
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+function randomPhoto() {
+    const num = Math.floor(Math.random() * 11) + 1;
+    zoom(num + ".jpg");
+}
+
+function randomMeme() {
+    const num = Math.floor(Math.random() * 5) + 1;
+    zoom("mem" + num + ".jpg");
+}
+</script>
+
+</body>
+</html>
